@@ -1,0 +1,127 @@
+/* --- 1. Импорт шрифта и определение цветовой палитры --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #0d6efd;
+    --background-color: #f8f9fa; /* Светло-серый фон */
+    --card-background-color: #ffffff; /* Чисто белый для карточек */
+    --border-color: #dee2e6;
+    --text-color: #212529;
+    --subtle-text-color: #6c757d; /* Приглушенный текст */
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* --- 2. Глобальные стили --- */
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin-bottom: 60px;
+}
+
+/* --- 3. Стили для макета --- */
+.container {
+    max-width: 1140px;
+    padding-top: 2rem;
+    padding-bottom: 4rem; /* Увеличили нижний отступ */
+}
+
+/* "Стеклянная" шапка (хедер) */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+}
+
+/* --- 4. Улучшенная типографика --- */
+h1, h2, h3, h4, h5 {
+    font-weight: 600; /* Более плотные заголовки */
+}
+
+.display-4 { /* Заголовок "Мои репозитории" */
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.text-muted { /* Подзаголовки, даты */
+    color: var(--subtle-text-color) !important;
+}
+
+/* Стили для кода (сигнатуры) */
+code {
+    background-color: #e9ecef;
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    color: #d63384; /* Розовый цвет для кода */
+}
+
+/* --- 5. Улучшенные компоненты --- */
+
+/* Список репозиториев */
+.list-group-item {
+    padding: 1rem 1.25rem;
+    margin-bottom: 10px; /* Добавляем пространство между элементами */
+    border: 1px solid var(--border-color);
+    border-radius: 8px !important; /* Применяем скругление ко всем элементам */
+    box-shadow: var(--card-shadow);
+    background-color: var(--card-background-color);
+}
+
+/* Карточки для результатов анализа */
+.card {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    background-color: var(--card-background-color);
+    overflow: hidden; /* Чтобы внутренние элементы не вылезали за скругленные углы */
+}
+
+.card-header {
+    background-color: #f8f9fa; /* Слегка выделяем заголовок карточки */
+    padding: 1rem 1.25rem;
+    font-size: 1.25rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Улучшаем внутренние списки в карточках */
+.card .list-group-flush .list-group-item {
+    border-color: var(--border-color);
+    box-shadow: none;
+    margin-bottom: 0;
+    border-radius: 0 !important;
+}
+
+/* --- 6. Стили для диаграмм --- */
+.mermaid {
+    padding: 1.5rem;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+/* --- 7. Отключаем подчеркивание у ссылок-кнопок --- */
+a.btn {
+    text-decoration: none;
+}

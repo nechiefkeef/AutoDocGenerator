@@ -1,0 +1,83 @@
+﻿@* Указываем, что моделью теперь является сущность из БД *@
+@model AutoDocGenerator.Data.Entities.DocumentationSnapshot
+@{
+    ViewData["Title"] = $"Анализ репозитория {Model.AnalyzedRepository.Name}";
+}
+
+<h1>@ViewData["Title"]</h1>
+<p class="text-muted">Результат анализа от @Model.AnalysisDate.ToLocalTime()</p>
+@if (!string.IsNullOrWhiteSpace(Model.ErDiagram))
+{
+    <h2>ER-диаграмма Базы Данных</h2>
+    <div class="card">
+        <div class="card-body">
+            <div class="mermaid">
+                @Model.ErDiagram
+            </div>
+        </div>
+    </div>
+    <hr/>
+}
+@if (Model.Classes.Any())
+{
+    @foreach (var classEntity in Model.Classes)
+    {
+        <div class="card mt-4">
+            <div class="card-header">
+                <h3>Класс: @classEntity.Name</h3>
+            </div>
+            <div class="card-body">
+                @* --- НОВЫЙ БЛОК ДЛЯ ОТОБРАЖЕНИЯ ДИАГРАММЫ --- *@
+                @if (!string.IsNullOrWhiteSpace(classEntity.MermaidDiagram))
+                {
+                    <h4>Диаграмма класса</h4>
+                    @* Mermaid отрисует диаграмму внутри этого тега *@
+                    <div class="mermaid">
+                        @classEntity.MermaidDiagram
+                    </div>
+                    <hr/>
+                }
+                
+                @if (classEntity.Methods.Any())
+                {
+                    <h4 class="mt-3">Методы</h4>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var methodEntity in classEntity.Methods)
+                        {
+                            <li class="list-group-item">
+                                <h5>Метод: <code>@methodEntity.Name</code></h5>
+                                <p><strong>Сигнатура:</strong> <code>@methodEntity.Signature</code></p>
+                                <p><strong>Описание:</strong> @methodEntity.Summary</p>
+                                @if (!string.IsNullOrEmpty(methodEntity.Returns))
+                                {
+                                    <p><strong>Возвращает:</strong> @methodEntity.Returns</p>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>Публичные методы не найдены.</p>
+                }
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-warning">
+        Не найдено классов с публичными методами для документирования.
+    </div>
+}
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">Назад к списку репозиториев</a>
+
+@* --- НОВЫЙ БЛОК ДЛЯ ПОДКЛЮЧЕНИЯ СКРИПТОВ MERMAID.JS --- *@
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        // Инициализируем Mermaid, чтобы он нашел все диаграммы на странице и отрисовал их
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+}

@@ -1,0 +1,31 @@
+﻿@model List<AutoDocGenerator.Data.Entities.DocumentationSnapshot>
+@{
+    ViewData["Title"] = $"История анализов для {ViewBag.RepoName}";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (Model.Any())
+{
+    <p>Выберите версию документации для просмотра:</p>
+    <div class="list-group">
+        @foreach(var snapshot in Model)
+        {
+            <a asp-controller="Document" asp-action="ViewSnapshot" asp-route-id="@snapshot.Id" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">Анализ от @snapshot.AnalysisDate.ToLocalTime().ToString("g")</h5>
+                    <small>@snapshot.Classes.Count() класс(ов)</small>
+                </div>
+                <small>ID снимка: @snapshot.Id</small>
+            </a>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        Для этого репозитория еще нет сохраненных анализов.
+    </div>
+}
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary mt-3">Назад к списку репозиториев</a>

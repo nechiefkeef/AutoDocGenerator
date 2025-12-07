@@ -1,0 +1,21 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Ошибка.</h1>
+<h2 class="text-danger">При обработке вашего запроса произошла ошибка.</h2>
+
+@if (ViewBag.ErrorMessage != null)
+{
+    <p>
+        <strong>@ViewBag.ErrorMessage</strong>
+    </p>
+}
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}

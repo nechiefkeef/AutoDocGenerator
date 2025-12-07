@@ -1,0 +1,20 @@
+﻿<ul class="navbar-nav">
+@if (User.Identity.IsAuthenticated)
+{
+    <li class="nav-item">
+        <span class="nav-link text-dark">Привет, @User.Identity.Name!</span>
+    </li>
+    <li class="nav-item">
+        <form class="form-inline" asp-controller="Auth" asp-action="Logout" method="post">
+            <button type="submit" class="nav-link btn btn-link text-dark">Выход</button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        @* Эта ссылка теперь ведет на нашу новую страницу выбора провайдера *@
+        <a class="nav-link text-dark" asp-controller="Auth" asp-action="Login">Вход</a>
+    </li>
+}
+</ul>

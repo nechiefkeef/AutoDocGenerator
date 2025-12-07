@@ -1,0 +1,81 @@
+﻿@model IEnumerable<AutoDocGenerator.Models.UnifiedRepository>
+@{
+    ViewData["Title"] = "Мои репозитории";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">@ViewData["Title"]</h1>
+    <p class="lead text-muted">Выберите репозиторий для анализа или просмотра истории.</p>
+</div>
+
+@if (Model.Any())
+{
+    <ul class="list-group">
+        @foreach (var repo in Model)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                
+                @* Левая часть: иконка и название репозитория *@
+                <span class="fw-bold">
+                    @if (repo.Provider == "GitHub")
+                    {
+                        <i class="fa-brands fa-github me-2"></i>
+                    }
+                    else if (repo.Provider == "GitLab")
+                    {
+                        <i class="fa-brands fa-gitlab me-2" style="color: #FC6D26;"></i>
+                    }
+                    @repo.FullName
+                </span>
+                
+                @* Правая часть: блок с кнопками "История" и "Анализировать" *@
+                <div>
+                    @{
+                        // Получаем из ViewBag набор URL репозиториев, которые уже есть в нашей БД
+                        var analyzedUrls = ViewBag.AnalyzedRepoUrls as HashSet<string> ?? new HashSet<string>();
+                        
+                        // Формируем полный URL для текущего репозитория, чтобы проверить наличие в БД
+                        string currentRepoUrl;
+                        if (repo.Provider == "GitHub")
+                        {
+                            currentRepoUrl = $"https://github.com/{repo.Owner}/{repo.Name}";
+                        }
+                        else
+                        {
+                            currentRepoUrl = $"https://gitlab.com/{repo.Owner}/{repo.Name}";
+                        }
+
+                        // Проверяем, есть ли текущий репозиторий в наборе проанализированных
+                        if (analyzedUrls.Contains(currentRepoUrl))
+                        {
+                            // Если да, то отображаем кнопку "История"
+                            <a asp-controller="Document" asp-action="HistoryByName" asp-route-owner="@repo.Owner" asp-route-repoName="@repo.Name" class="btn btn-info btn-sm me-2">
+                                <i class="fa-solid fa-clock-rotate-left me-1"></i> История
+                            </a>
+                        }
+                    }
+                    
+                    @* Кнопка "Анализировать" отображается всегда *@
+                    <a asp-controller="Document" asp-action="Analyze" asp-route-owner="@repo.Owner" asp-route-repoName="@repo.Name" asp-route-provider="@repo.Provider" class="btn btn-primary btn-sm" onclick="showLoader()">
+                        <i class="fa-solid fa-magnifying-glass-chart me-1"></i> Анализировать
+                    </a>
+                </div>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <div class="alert alert-light text-center border mt-5">
+        <p class="mb-0">Не удалось найти репозитории. Возможно, ваш аккаунт пуст или возникла ошибка при получении данных.</p>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        // Функция для показа индикатора загрузки при клике на кнопку "Анализировать"
+        function showLoader() {
+            document.getElementById('loader').style.display = 'flex';
+        }
+    </script>
+}
